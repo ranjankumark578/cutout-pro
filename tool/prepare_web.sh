@@ -34,3 +34,4 @@ test -f "$DATA/resources.json" || { echo "::error::resources.json not found in d
 cp -R "$DATA"/. assets/web/data/
 node tool/prune_models.mjs assets/web/data "$MODELS"
 echo "Engine bundle: $(du -h assets/web/vendor/bgremover.bundle.mjs | cut -f1)  Data: $(du -sh assets/web/data | cut -f1)"
+rm -rf .web_build      # the model now lives in assets/web/data; free the duplicate copy
